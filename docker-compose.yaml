@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # Note: For production, manage these secrets securely.
+      PORT: 3000
+      DATABASE_URL: /app/data/production.sqlite
+      JWT_SECRET: your-super-secret-and-long-jwt-key-for-docker
+      JWT_EXPIRES_IN: 1d
+    volumes:
+      - app_data:/app/data
+
+volumes:
+  app_data:
